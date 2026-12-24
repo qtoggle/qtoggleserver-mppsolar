@@ -16,6 +16,8 @@ from .typing import Properties, Property
 
 
 class SerialMPPSolarInverter(MPPSolarInverter):
+    DISPLAY_NAME = "MPP Solar Inverter (Serial)"
+
     DEFAULT_BAUD = 2400
     CMD_WAIT = 0.5  # seconds
     BATTERY_FORCE_WAIT = 5  # seconds
