@@ -9,7 +9,7 @@ from .inverter import MPPSolarInverter
 
 
 class MPPSolarPort(PolledPort, metaclass=abc.ABCMeta):
-    def __init__(self, *, property_name: str, display_name: str, writable: bool, **kwargs) -> None:
+    def __init__(self, *, property_name: str, display_name: str, writable: bool = False, **kwargs) -> None:
         self._property_name: str = property_name
 
         super().__init__(**kwargs)

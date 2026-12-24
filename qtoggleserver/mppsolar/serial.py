@@ -16,6 +16,8 @@ from .typing import Properties, Property
 
 
 class SerialMPPSolarInverter(MPPSolarInverter):
+    DISPLAY_NAME = "MPP Solar Inverter (Serial)"
+
     DEFAULT_BAUD = 2400
     CMD_WAIT = 0.5  # seconds
     BATTERY_FORCE_WAIT = 5  # seconds
@@ -38,6 +40,47 @@ class SerialMPPSolarInverter(MPPSolarInverter):
         "eeprom_version",
         "is_dustproof_installed",
         "is_turned_on",
+    }
+
+    PARAMS = {
+        "serial_port": {
+            "display_name": "Serial Port",
+            "description": "The path of the device, such as /dev/ttyUSB0, or /dev/hidraw0 for a USB connection.",
+            "min": 1,
+            "group": "Connection",
+            "order": 10,
+        },
+        "serial_baud": {"display_name": "Baud Rate", "min": 1, "group": "Connection", "order": 20},
+        "model": {"choices": [{"value": m} for m in commands.COMMANDS_BY_MODEL]},
+        "blacklist_properties": {
+            "display_name": "Excluded Properties",
+            "description": "The names of the inverter properties that get no port.",
+            "group": "Inverter",
+            "order": 70,
+        },
+        "force_battery_discharge_min_soc": {
+            "display_name": "Minimum Charge for Forced Discharge",
+            "description": (
+                "When the output source priority is changed to Solar/Battery/Grid, start using the battery right away "
+                "if it has at least this charge. Without a value, this is off."
+            ),
+            "unit": "%",
+            "min": 0,
+            "max": 100,
+            "group": "Battery",
+            "order": 80,
+        },
+        "force_battery_charge_grid_min_voltage": {
+            "display_name": "Minimum Grid Voltage for Forced Charge",
+            "description": (
+                "When the output source priority is changed from Solar/Battery/Grid, start charging the battery right "
+                "away if the grid voltage is above this one. Without a value, this is off."
+            ),
+            "unit": "V",
+            "min": 0,
+            "group": "Battery",
+            "order": 90,
+        },
     }
 
     logger = logging.getLogger(__name__)

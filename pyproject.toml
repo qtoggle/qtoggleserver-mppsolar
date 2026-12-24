@@ -12,6 +12,10 @@ dependencies = [
     "pyserial",
 ]
 
+[project.entry-points."qtoggleserver.peripherals"]
+bluetooth-mpp-solar-inverter = "qtoggleserver.mppsolar:BluetoothMPPSolarInverter"
+serial-mpp-solar-inverter = "qtoggleserver.mppsolar:SerialMPPSolarInverter"
+
 [dependency-groups]
 dev = [
     "pre-commit",
