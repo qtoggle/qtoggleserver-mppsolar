@@ -32,6 +32,7 @@ class StringPort(mppsolarports.StringPort, BluetoothPort):
 
 class BluetoothMPPSolarInverter(MPPSolarInverter, ble.BLEPeripheral):
     DISPLAY_NAME = "MPP Solar Inverter (Bluetooth)"
+    DESCRIPTION = "Reads an MPP Solar inverter through Bluetooth."
 
     STATUS1_HANDLE = 0x001D
     STATUS2_HANDLE = 0x0020
