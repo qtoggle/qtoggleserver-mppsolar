@@ -17,6 +17,7 @@ from .typing import Properties, Property
 
 class SerialMPPSolarInverter(MPPSolarInverter):
     DISPLAY_NAME = "MPP Solar Inverter (Serial)"
+    DESCRIPTION = "Reads and controls an MPP Solar inverter through a serial or USB connection."
 
     DEFAULT_BAUD = 2400
     CMD_WAIT = 0.5  # seconds
