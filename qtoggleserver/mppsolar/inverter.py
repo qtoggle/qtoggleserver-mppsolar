@@ -14,6 +14,16 @@ class MPPSolarInverter(PolledPeripheral, metaclass=abc.ABCMeta):
 
     TIMEOUT = 10
 
+    PARAMS = {
+        "model": {
+            "display_name": "Model",
+            "description": "The letters in the name of the inverter model, such as GK for PIP 5048GK.",
+            "min": 1,
+            "group": "Inverter",
+            "order": 60,
+        },
+    }
+
     logger = logging.getLogger(__name__)
 
     def __init__(self, *, model: str, **kwargs) -> None:
