@@ -9,9 +9,8 @@ Currently, only status reading is supported. No changes to the inverter configur
 
 ## Install
 
-Install using pip:
-
-    pip install qtoggleserver-mppsolar
+Install the `qtoggleserver-mppsolar` package as shown in
+[Add-ons](https://github.com/qtoggle/qtoggleserver/wiki/Add-ons#installation), then restart qToggleServer.
 
 
 ## Supported Models
@@ -26,46 +25,8 @@ Currently supported models include:
 
 ## Usage
 
-### Serial Connection
+In qToggleServer, open _Peripherals_, choose _Add Peripheral_ and pick _MPP Solar Inverter (Serial)_ or _MPP Solar
+Inverter (Bluetooth)_ as the driver. The form describes each field. See [Peripheral
+Drivers](https://github.com/qtoggle/qtoggleserver/wiki/Peripheral-Drivers) for more.
 
-##### `qtoggleserver.conf:`
-``` ini
-...
-peripherals = [
-    ...
-    {
-        driver = "qtoggleserver.mppsolar.SerialMPPSolarInverter"
-        name = "myinverter"             # an optional name of your choice
-        serial_port = "/dev/ttyUSB0"    # use /dev/hidraw0 if using the USB connection
-        serial_baud = 2400              # this is the default
-        model = "GK"                    # model letters found in inverter model (e.g. "GK" for "PIP 5048GK")
-        blacklist_properties = [...]    # optional list of property names to be excluded
-        # optional min SoC required to force battery into discharge mode (defaults to null, i.e. disabled)
-        force_battery_discharge_min_soc = 10
-        # optional min grid voltage required to force battery into charge mode (defaults to null, i.e. disabled)
-        force_battery_charge_grid_min_voltage = 200 
-    }
-    ...
-]
-...
-```
-
-### Bluetooth Connection
-
-*note*: The bluetooth connection variant is limited to just a few read-only inverter properties.
-
-##### `qtoggleserver.conf:`
-``` ini
-...
-peripherals = [
-    ...
-    {
-        driver = "qtoggleserver.mppsolar.BluetoothMPPSolarInverter"
-        name = "myinverter"             # an optional name of your choice
-        address = "00:1A:22:AA:BB:CC"   # bluetooth address of the device
-        model = "GK"                    # model letters found in inverter model (e.g. "GK" for "PIP 5048GK")
-    }
-    ...
-]
-...
-```
+The Bluetooth connection is limited to just a few read-only inverter properties.
